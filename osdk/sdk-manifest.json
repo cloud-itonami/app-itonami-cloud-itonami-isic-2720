@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-272-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2720",
+  "ontologySha256": "2d93aee8e66c9463cf0c8aea2d2c0ccc6296f306f9c2ef67a7cea5d442a83992",
+  "ontologyMetadataSha256": "383326afc3d39931668254c958720c92c27339835b907f6a357dd75ad4b67d95",
+  "sdkTreeSha256": "cd1987e09200937d964b34296a51068d6ec5990258e86b967b9cc0e3dba3a2d2",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a1e201ea513b46a868f9bd2c4870e12fb29f1337565d04576314b6452f295652"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3f1171db30f6dba4c30d5ece3a9a6465219add9c972080a50c81fccf1fa7691e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4da4dcc149827d5ed4baa2dd2af3217acb1bb617194296c89297de9b93fedcb0"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProductionPhase.ts",
+      "sha256": "4deb6c3ba5c8a37982d9db5883d84314f2510410260e4b826ebbb48efffb9540"
+    },
+    {
+      "path": "sdk/ontology/actions/issueSafetyTestReport.ts",
+      "sha256": "1b2aeaf3899b8a6f91574c3b6eb33299688952f3f7c1f90dace85d0dd68e6078"
+    },
+    {
+      "path": "sdk/ontology/actions/launchCrushTestMission.ts",
+      "sha256": "cb189c04013cf341f9e1b8f5a70c176a9d6d8ee241ac83e3b1e89a8af43593af"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCellBatch.ts",
+      "sha256": "6aa32d22aa12bdf45eb98d35e7f8933f1075eae0dc6c7f8e8f360186abf9013b"
+    },
+    {
+      "path": "sdk/ontology/actions/runQualityScreening.ts",
+      "sha256": "327b03dca966ae694ab3336c7174b3588adabdfaf32b11897b04bb1653df5e17"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCertificationEvidence.ts",
+      "sha256": "d3751a91545eede1e47a47f7df1623595b8d4042388cac9f62dff128fee6a472"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "85e822cc31a263fec38298054dc602b8d626b57a3a20084bce18fea5a3d54c54"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "92288ec5495f5686a954340d2c914dde6824a8bf6fbc3490b9d35d44ded5cf20"
+    },
+    {
+      "path": "sdk/ontology/objects/BatterySafetyTestReport.ts",
+      "sha256": "cad153eb515f06eb7462b8c6a2c14be67ba1c7ab7c66fe8c6bf706ba554e4e96"
+    },
+    {
+      "path": "sdk/ontology/objects/CellBatch.ts",
+      "sha256": "fa41d66e2afa1f271aa7439710be4faab52337c28c897aa8ee9ceb11c7a1bc27"
+    },
+    {
+      "path": "sdk/ontology/objects/CrushTestMission.ts",
+      "sha256": "65653ded6deef815564c73113d39fb81358d9b2c3b982209fb6795cad49f4516"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionPhase.ts",
+      "sha256": "2706dd59f96201dc02bf605a01569ef8b28ab1e38165e198947f120ae05be327"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityScreeningResult.ts",
+      "sha256": "60240cfd832768bb23ba9be60bc7e4027876f70644d4fb30ecf95409a79f512b"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyCertificationEvidence.ts",
+      "sha256": "e47f15d8735f8598c289cbdf4955f28a19197afc6e26367a7f4491e6a7bf3350"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
