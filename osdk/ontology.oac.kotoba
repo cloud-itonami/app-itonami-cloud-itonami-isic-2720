@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2720
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamibatterymanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2720")
+  (:iri-base "https://itonami.cloud/ns/itonami-battery-manufacture#")
+
+  (class :itonami-battery-manufacture/CellBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-battery-manufacture/DomainGovernedArtifact])
+    (:primary-key :itonami-battery-manufacture/entityId)
+    (:required [:itonami-battery-manufacture/entityId :itonami-battery-manufacture/batchId :itonami-battery-manufacture/intakeTimestamp :itonami-battery-manufacture/cellCount :itonami-battery-manufacture/supplierCode :itonami-battery-manufacture/isQualified])
+    (:invariant "A CellBatch may not advance to QualityScreeningResult until all linked SafetyCertificationEvidence records have isVerified=true.")
+    (:meaning "governor"))
+
+  (class :itonami-battery-manufacture/SafetyCertificationEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-battery-manufacture/DomainGovernedArtifact])
+    (:primary-key :itonami-battery-manufacture/entityId)
+    (:required [:itonami-battery-manufacture/entityId :itonami-battery-manufacture/evidenceId :itonami-battery-manufacture/schemeCode :itonami-battery-manufacture/verificationStatus :itonami-battery-manufacture/verifiedAt :itonami-battery-manufacture/isVerified])
+    (:invariant "A BatterySafetyTestReport may only be issued when the associated CellBatch has at least one passing QualityScreeningResult and a completed C")
+    (:meaning "invariant"))
+
+  (class :itonami-battery-manufacture/QualityScreeningResult
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-battery-manufacture/DomainGovernedArtifact])
+    (:primary-key :itonami-battery-manufacture/entityId)
+    (:required [:itonami-battery-manufacture/entityId :itonami-battery-manufacture/screeningId :itonami-battery-manufacture/internalResistanceMilliOhm :itonami-battery-manufacture/capacityFadePercent :itonami-battery-manufacture/screenedAt :itonami-battery-manufacture/isDefective])
+    (:invariant "ProductionPhase records must maintain strictly increasing phaseOrder values; no two phases may share the same phaseOrder within a single wor")
+    (:meaning "ordering"))
+
+  (class :itonami-battery-manufacture/CrushTestMission
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-battery-manufacture/DomainGovernedArtifact])
+    (:primary-key :itonami-battery-manufacture/entityId)
+    (:required [:itonami-battery-manufacture/entityId :itonami-battery-manufacture/missionId :itonami-battery-manufacture/targetForceKilonewtons :itonami-battery-manufacture/missionStatus :itonami-battery-manufacture/startedAt :itonami-battery-manufacture/isCompleted])
+    (:invariant "A CrushTestMission's targetForceKilonewtons must be greater than zero and must not exceed the maximum force rating defined in the robot conf")
+    (:meaning "constraint"))
+
+  (class :itonami-battery-manufacture/BatterySafetyTestReport
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-battery-manufacture/DomainGovernedArtifact])
+    (:primary-key :itonami-battery-manufacture/entityId)
+    (:required [:itonami-battery-manufacture/entityId :itonami-battery-manufacture/reportId :itonami-battery-manufacture/issuedAt :itonami-battery-manufacture/overallPass :itonami-battery-manufacture/reportVersion :itonami-battery-manufacture/issuingOperatorId])
+    (:invariant "Within a single CellBatch, no two SafetyCertificationEvidence records may share the same schemeCode value.")
+    (:meaning "uniqueness"))
+
+  (class :itonami-battery-manufacture/ProductionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-battery-manufacture/DomainGovernedArtifact])
+    (:primary-key :itonami-battery-manufacture/entityId)
+    (:required [:itonami-battery-manufacture/entityId :itonami-battery-manufacture/phaseName :itonami-battery-manufacture/phaseOrder :itonami-battery-manufacture/startedAt :itonami-battery-manufacture/isCurrent :itonami-battery-manufacture/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A named phase in the battery manufacturing workflow (intake, certification, screening, crush-test, report)."))
+
+  (relation :itonami-battery-manufacture/cellBatchContainsEvidence
+    (:from :itonami-battery-manufacture/CellBatch)
+    (:to :itonami-battery-manufacture/SafetyCertificationEvidence)
+    (:foreign-key :itonami-battery-manufacture/entityId))
+
+  (relation :itonami-battery-manufacture/cellBatchHasScreeningResult
+    (:from :itonami-battery-manufacture/CellBatch)
+    (:to :itonami-battery-manufacture/QualityScreeningResult)
+    (:foreign-key :itonami-battery-manufacture/entityId))
+
+  (relation :itonami-battery-manufacture/crushTestMissionTargetsBatch
+    (:from :itonami-battery-manufacture/CrushTestMission)
+    (:to :itonami-battery-manufacture/CellBatch)
+    (:foreign-key :itonami-battery-manufacture/entityId))
+
+  (relation :itonami-battery-manufacture/batterySafetyTestReportCoversBatch
+    (:from :itonami-battery-manufacture/BatterySafetyTestReport)
+    (:to :itonami-battery-manufacture/CellBatch)
+    (:foreign-key :itonami-battery-manufacture/entityId))
+
+  (relation :itonami-battery-manufacture/productionPhaseGovernsBatch
+    (:from :itonami-battery-manufacture/ProductionPhase)
+    (:to :itonami-battery-manufacture/CellBatch)
+    (:foreign-key :itonami-battery-manufacture/entityId))
+
+  (action :itonami-battery-manufacture/register-cell-batch
+    (:target :itonami-battery-manufacture/CellBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new lithium-ion cell/pack batch at plant intake, recording supplier, count, and timestamp."))
+
+  (action :itonami-battery-manufacture/verify-certification-evidence
+    (:target :itonami-battery-manufacture/SafetyCertificationEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify a per-scheme safety-certification evidence checklist item and update its verification status."))
+
+  (action :itonami-battery-manufacture/run-quality-screening
+    (:target :itonami-battery-manufacture/QualityScreeningResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute end-of-line internal-resistance and capacity-fade screening and record the defect determination."))
+
+  (action :itonami-battery-manufacture/launch-crush-test-mission
+    (:target :itonami-battery-manufacture/CrushTestMission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Queue and initiate a robot UN 38.3 T6 mechanical crush-test simulation for a battery unit."))
+
+  (action :itonami-battery-manufacture/issue-safety-test-report
+    (:target :itonami-battery-manufacture/BatterySafetyTestReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize and issue a Battery Safety Test Report after all verification, screening, and crush-test steps pass."))
+
+  (action :itonami-battery-manufacture/advance-production-phase
+    (:target :itonami-battery-manufacture/ProductionPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark the current production phase as completed and activate the next phase in the workflow."))
+
+)
