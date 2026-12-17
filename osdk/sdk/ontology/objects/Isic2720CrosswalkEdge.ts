@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CellBatch } from './CellBatch.js';
+import type { Isic2720ConceptNode } from './Isic2720ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BatterySafetyTestReport {
+export namespace Isic2720CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'issuingOperatorId'
-    | 'overallPass'
-    | 'reportId'
-    | 'reportVersion'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredBatches: CellBatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2720ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace BatterySafetyTestReport {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace BatterySafetyTestReport {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingOperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingOperatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverallPass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly overallPass: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportVersion'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly reportVersion: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace BatterySafetyTestReport {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BatterySafetyTestReport, BatterySafetyTestReport.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2720CrosswalkEdge, Isic2720CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BatterySafetyTestReport.Props = keyof BatterySafetyTestReport.Props,
-  > = $Osdk.Instance<BatterySafetyTestReport, OPTIONS, K>;
+    K extends keyof Isic2720CrosswalkEdge.Props = keyof Isic2720CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2720CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BatterySafetyTestReport.Props = keyof BatterySafetyTestReport.Props,
+    K extends keyof Isic2720CrosswalkEdge.Props = keyof Isic2720CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BatterySafetyTestReport extends $ObjectTypeDefinition {
+export interface Isic2720CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BatterySafetyTestReport';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2720CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BatterySafetyTestReport.ObjectSet;
-    props: BatterySafetyTestReport.Props;
-    linksType: BatterySafetyTestReport.Links;
-    strictProps: BatterySafetyTestReport.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BatterySafetyTestReport';
-    description: 'Finalized Battery Safety Test Report issued after all verification, screening, and crush-test steps pass.';
-    displayName: 'Battery Safety Test Report';
+    objectSet: Isic2720CrosswalkEdge.ObjectSet;
+    props: Isic2720CrosswalkEdge.Props;
+    linksType: Isic2720CrosswalkEdge.Links;
+    strictProps: Isic2720CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2720CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2720 concepts to external registries.';
+    displayName: 'ISIC-2720 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface BatterySafetyTestReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredBatches: $ObjectMetadata.Link<CellBatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2720ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface BatterySafetyTestReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface BatterySafetyTestReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'MappingRelation'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingOperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverallPass'
+       *   display name: 'RepositoryAnchorId'
        */
-      overallPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'TargetConceptCode'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportVersion'
+       *   display name: 'TargetSchemeCode'
        */
-      reportVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface BatterySafetyTestReport extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BatterySafetyTestReport';
+    rid: 'ri.Isic2720CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BatterySafetyTestReport = {
+export const Isic2720CrosswalkEdge = {
   type: 'object',
-  apiName: 'BatterySafetyTestReport',
+  apiName: 'Isic2720CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BatterySafetyTestReport',
+    rid: 'ri.Isic2720CrosswalkEdge',
   },
-} satisfies BatterySafetyTestReport & { internalDoNotUseMetadata: { rid: string } } as BatterySafetyTestReport;
+} satisfies Isic2720CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2720CrosswalkEdge;
