@@ -1,6 +1,3 @@
-export { advanceProductionPhase } from './actions/advanceProductionPhase.js';
-export { issueSafetyTestReport } from './actions/issueSafetyTestReport.js';
-export { launchCrushTestMission } from './actions/launchCrushTestMission.js';
-export { registerCellBatch } from './actions/registerCellBatch.js';
-export { runQualityScreening } from './actions/runQualityScreening.js';
-export { verifyCertificationEvidence } from './actions/verifyCertificationEvidence.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
